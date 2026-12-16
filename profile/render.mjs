@@ -205,24 +205,45 @@ function header(t) {
   const card = new Card(1280, 420, t, `${config.name}. ${config.role}. ${config.location}.`);
   const rnd = random(11);
 
+  // Foto: mesmo efeito do nome. São mais de mil quadrados, então em vez de animar um por um,
+  // cada um entra num de 160 grupos, e o grupo inteiro viaja junto. Os quadrados de um grupo
+  // ficam espalhados pela foto, então o olho vê cada um indo para um lado.
   const pitch = 8.5;
-  const groups = new Map();
-  let empty = '';
+  const trips = Array.from({ length: 160 }, () => ({
+    dx: Math.round((rnd() - 0.5) * 60),
+    dy: Math.round((rnd() - 0.5) * 60),
+    squares: '',
+  })).filter((trip) => trip.dx || trip.dy);
+  const taken = new Set();
+  const inside = (v) => v >= 0 && v < CELLS;
   photo.forEach((level, i) => {
+    if (level < 0) return;
     const col = i % CELLS;
     const row = Math.floor(i / CELLS);
-    const x = 40 + col * pitch;
-    const y = 40 + row * pitch;
-    if (level < 0) {
-      empty += card.square(x, y, 7.3, t.squares[0], '', 1.6);
-      return;
+    // Procura uma viagem que comece dentro da grade e, se der, numa casa livre.
+    let trip = null;
+    for (let tries = 0; tries < 200; tries++) {
+      const option = trips[Math.floor(rnd() * trips.length)];
+      const start = [col + option.dx, row + option.dy];
+      if (!start.every(inside)) continue;
+      trip = option;
+      if (!taken.has(String(start))) break;
     }
-    const at = 0.2 + Math.round((col + row + rnd() * 10) / 2) * 0.06;
-    const cls = card.show('f', at);
-    groups.set(cls, (groups.get(cls) ?? '') + card.square(x, y, 7.3, t.photo[level], '', 1.6));
+    if (!trip) throw new Error('No start position for a photo square.');
+    taken.add(String([col + trip.dx, row + trip.dy]));
+    trip.squares += card.square(40 + col * pitch, 40 + row * pitch, 7.3, t.photo[level], '', 1.6);
   });
-  card.add(`<g>${empty}</g>`);
-  for (const [cls, squares] of groups) card.add(`<g class="${cls}">${squares}</g>`);
+  card.defs +=
+    `<pattern id="empty" x="40" y="40" width="${pitch}" height="${pitch}" patternUnits="userSpaceOnUse">` +
+    `<rect width="7.3" height="7.3" rx="1.6" fill="${t.squares[0]}"/></pattern>`;
+  card.add(`<rect x="40" y="40" width="${CELLS * pitch}" height="${CELLS * pitch}" fill="url(#empty)"/>`);
+  card.frames.set(
+    'bits',
+    `@keyframes bits{0%,7%{transform:translate(var(--x),var(--y));opacity:.45}19%{transform:translate(0,var(--y));opacity:.45}30%,86%{transform:translate(0,0);opacity:1}92%{transform:translate(0,var(--y));opacity:.45}99%,100%{transform:translate(var(--x),var(--y));opacity:.45}}.bits{animation:bits ${LOOP}s infinite backwards ease-in-out}`,
+  );
+  for (const { dx, dy, squares } of trips) {
+    if (squares) card.add(`<g class="bits" style="--x:${n(dx * pitch)}px;--y:${n(dy * pitch)}px;animation-delay:${n(rnd() * 0.9)}s">${squares}</g>`);
+  }
 
   const name = config.name.toUpperCase();
   for (const letter of name) {
@@ -241,36 +262,53 @@ function header(t) {
   );
 
   let grid = '';
-  let noise = '';
   let clip = '';
-  const letters = [];
+  const targets = [];
   for (let col = 0; col < cols; col++) {
     for (let row = 0; row < 11; row++) {
       const x = left + col * cell;
       const y = top + row * cell;
       grid += card.square(x, y, size, t.squares[0]);
-      if (rnd() < 0.5) noise += card.square(x, y, size, t.squares[1 + Math.floor(rnd() * 3)]);
       if (lit.has(`${col},${row}`)) {
         clip += card.square(x, y, size, '#fff');
-        letters.push(card.square(x, y, size, t.squares[3], card.show('p', 2 + col * 0.055 + rnd() * 0.15)));
+        targets.push({ col, row, x, y });
       }
     }
   }
-  // Ruído do começo e luz que passa no nome: só existem durante a animação.
+  // Cada quadrado do nome começa numa casa sorteada, em tom escuro, e viaja até o
+  // seu lugar: primeiro na horizontal, depois na vertical. Sem animação, já está no lugar.
+  const starts = Array.from({ length: cols * 11 }, (_, i) => ({ col: i % cols, row: Math.floor(i / cols) }));
+  for (let i = starts.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [starts[i], starts[j]] = [starts[j], starts[i]];
+  }
+  const letters = targets.map(({ col, row, x, y }, i) => {
+    const dx = n((starts[i].col - col) * cell);
+    const dy = n((starts[i].row - row) * cell);
+    const shade = t.squares[1 + Math.floor(rnd() * 2)];
+    const delay = n(col * 0.035 + rnd() * 0.4);
+    return card
+      .square(x, y, size, t.squares[3], 'dot')
+      .replace('<rect', `<rect style="--x:${dx}px;--y:${dy}px;--c:${shade};animation-delay:${delay}s"`);
+  });
+
+  const away = 'transform:translate(var(--x),var(--y));fill:var(--c)';
+  const turn = 'transform:translate(0,var(--y));fill:var(--c)';
+  const home = `transform:translate(0,0);fill:${t.squares[3]}`;
   card.frames.set(
-    'noise',
-    `.noise,.sweep{opacity:0}@keyframes noise{0%{opacity:0}4%,14%{opacity:1}26%,100%{opacity:0}}.noise{animation:noise ${LOOP}s infinite}` +
-      `@keyframes sweep{0%,46%{opacity:1;transform:translateX(0)}62%{opacity:1;transform:translateX(1100px)}63%,100%{opacity:0;transform:translateX(1100px)}}.sweep{animation:sweep ${LOOP}s infinite ease-in-out}`,
+    'dots',
+    `@keyframes dots{0%,7%{${away}}19%{${turn}}30%,86%{${home}}92%{${turn}}99%,100%{${away}}}.dot{animation:dots ${LOOP}s infinite backwards ease-in-out}` +
+      `.sweep{opacity:0}@keyframes sweep{0%,46%{opacity:1;transform:translateX(0)}62%{opacity:1;transform:translateX(1100px)}63%,100%{opacity:0;transform:translateX(1100px)}}.sweep{animation:sweep ${LOOP}s infinite ease-in-out}`,
   );
   card.defs +=
     `<clipPath id="name">${clip}</clipPath>` +
     '<linearGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
-  card.add(`<g>${grid}</g><g class="noise">${noise}</g>`, ...letters);
+  card.add(`<g>${grid}</g>`, ...letters);
   card.add(`<g clip-path="url(#name)"><rect class="sweep" x="${left - 220}" y="${top}" width="200" height="280" fill="url(#glow)"/></g>`);
 
-  card.add(card.text(left, 350, config.role, { size: 26, weight: 700, cls: card.show('f', 4) }));
+  card.add(card.text(left, 350, config.role, { size: 26, weight: 700, cls: card.show('f', 4.6) }));
   const place = `${config.location}${config.tagline ? `  |  ${config.tagline}` : ''}`;
-  card.add(`<g class="${card.show('f', 4.4)}">${card.square(left, 366, 13, t.squares[3])}${card.text(left + 24, 380, place, { size: 20, fill: t.muted })}</g>`);
+  card.add(`<g class="${card.show('f', 5)}">${card.square(left, 366, 13, t.squares[3])}${card.text(left + 24, 380, place, { size: 20, fill: t.muted })}</g>`);
   return card;
 }
 
