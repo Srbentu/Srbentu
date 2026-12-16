@@ -205,24 +205,45 @@ function header(t) {
   const card = new Card(1280, 420, t, `${config.name}. ${config.role}. ${config.location}.`);
   const rnd = random(11);
 
+  // Foto: mesmo efeito do nome. São mais de mil quadrados, então em vez de animar um por um,
+  // cada um entra num de 160 grupos, e o grupo inteiro viaja junto. Os quadrados de um grupo
+  // ficam espalhados pela foto, então o olho vê cada um indo para um lado.
   const pitch = 8.5;
-  const groups = new Map();
-  let empty = '';
+  const trips = Array.from({ length: 160 }, () => ({
+    dx: Math.round((rnd() - 0.5) * 60),
+    dy: Math.round((rnd() - 0.5) * 60),
+    squares: '',
+  })).filter((trip) => trip.dx || trip.dy);
+  const taken = new Set();
+  const inside = (v) => v >= 0 && v < CELLS;
   photo.forEach((level, i) => {
+    if (level < 0) return;
     const col = i % CELLS;
     const row = Math.floor(i / CELLS);
-    const x = 40 + col * pitch;
-    const y = 40 + row * pitch;
-    if (level < 0) {
-      empty += card.square(x, y, 7.3, t.squares[0], '', 1.6);
-      return;
+    // Procura uma viagem que comece dentro da grade e, se der, numa casa livre.
+    let trip = null;
+    for (let tries = 0; tries < 200; tries++) {
+      const option = trips[Math.floor(rnd() * trips.length)];
+      const start = [col + option.dx, row + option.dy];
+      if (!start.every(inside)) continue;
+      trip = option;
+      if (!taken.has(String(start))) break;
     }
-    const at = 0.2 + Math.round((col + row + rnd() * 10) / 2) * 0.06;
-    const cls = card.show('f', at);
-    groups.set(cls, (groups.get(cls) ?? '') + card.square(x, y, 7.3, t.photo[level], '', 1.6));
+    if (!trip) throw new Error('No start position for a photo square.');
+    taken.add(String([col + trip.dx, row + trip.dy]));
+    trip.squares += card.square(40 + col * pitch, 40 + row * pitch, 7.3, t.photo[level], '', 1.6);
   });
-  card.add(`<g>${empty}</g>`);
-  for (const [cls, squares] of groups) card.add(`<g class="${cls}">${squares}</g>`);
+  card.defs +=
+    `<pattern id="empty" x="40" y="40" width="${pitch}" height="${pitch}" patternUnits="userSpaceOnUse">` +
+    `<rect width="7.3" height="7.3" rx="1.6" fill="${t.squares[0]}"/></pattern>`;
+  card.add(`<rect x="40" y="40" width="${CELLS * pitch}" height="${CELLS * pitch}" fill="url(#empty)"/>`);
+  card.frames.set(
+    'bits',
+    `@keyframes bits{0%,7%{transform:translate(var(--x),var(--y));opacity:.45}19%{transform:translate(0,var(--y));opacity:.45}30%,86%{transform:translate(0,0);opacity:1}92%{transform:translate(0,var(--y));opacity:.45}99%,100%{transform:translate(var(--x),var(--y));opacity:.45}}.bits{animation:bits ${LOOP}s infinite backwards ease-in-out}`,
+  );
+  for (const { dx, dy, squares } of trips) {
+    if (squares) card.add(`<g class="bits" style="--x:${n(dx * pitch)}px;--y:${n(dy * pitch)}px;animation-delay:${n(rnd() * 0.9)}s">${squares}</g>`);
+  }
 
   const name = config.name.toUpperCase();
   for (const letter of name) {
