@@ -5,7 +5,15 @@
 </p>
 
 <p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/status-dark.svg"><img src="profile/cards/status-light.svg" width="100%" alt="Status: open to work. Senior front-end  /  remote or hybrid  /  Brazil or worldwide."></picture>
+</p>
+
+<p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About: sharpening TypeScript, React and Node.js every day (now); senior front-end at Kitchen Stories, Berlin (2025 - 2026); front-end at Vitat, up to staff engineer: web and React Native (2019 - 2025); multiclass: College of Whispers bard, Phantom rogue (side quest); init: front-end developer, São Paulo (2018)"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/highlights-dark.svg"><img src="profile/cards/highlights-light.svg" width="100%" alt="Highlights: 99% URLs rated Good in Core Web Vitals; +25% indexed pages through technical SEO; 40K+ pages migrated to Next.js, zero downtime; 60K+ pages on the Next.js platform I worked on"></picture>
 </p>
 
 <p align="center">
@@ -13,12 +21,16 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 207 commits, 21 PRs, 23 issues, 0 stars, 7 repos"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 208 commits, 21 PRs, 23 issues, 0 stars, 7 repos"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 38%, TypeScript 30%, C# 21%, HTML 5%, Other 6%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="714 contributions in the last year. Current streak: 57 days. Longest streak: 57 days."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="716 contributions in the last year. Current streak: 58 days. Longest streak: 58 days."></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/character-dark.svg"><img src="profile/cards/character-light.svg" width="100%" alt="Bard / Rogue (College of Whispers / Phantom), level 36, Chaotic good. XP 716 of 1000."></picture>
 </p>
 
 <p align="center">
