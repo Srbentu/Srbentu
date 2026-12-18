@@ -6,20 +6,122 @@
   "tagline": "Bard / Rogue, lvl 36",
   "photo": "avatar.png",
   "about": [
-    { "message": "sharpening TypeScript, React and Node.js every day", "date": "now" },
-    { "message": "senior front-end at Kitchen Stories, Berlin", "date": "2025 - 2026" },
-    { "message": "front-end at Vitat, up to staff engineer: web and React Native", "date": "2019 - 2025" },
-    { "message": "multiclass: College of Whispers bard, Phantom rogue", "date": "side quest" },
-    { "message": "init: front-end developer, São Paulo", "date": "2018" }
+    {
+      "message": "sharpening TypeScript, React and Node.js every day",
+      "date": "now"
+    },
+    {
+      "message": "senior front-end at Kitchen Stories, Berlin",
+      "date": "2025 - 2026"
+    },
+    {
+      "message": "front-end at Vitat, up to staff engineer: web and React Native",
+      "date": "2019 - 2025"
+    },
+    {
+      "message": "multiclass: College of Whispers bard, Phantom rogue",
+      "date": "side quest"
+    },
+    {
+      "message": "init: front-end developer, São Paulo",
+      "date": "2018"
+    }
   ],
   "stack": [
-    "JavaScript", "TypeScript", "React", "Next.js", "React Native", "Vue.js", "Node.js", "Express",
-    "GSAP", "Jest", "Playwright", "Zod", "AWS", "Vercel", "Analytics", "Git"
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "React Native",
+    "Vue.js",
+    "Node.js",
+    "Express",
+    "GSAP",
+    "Jest",
+    "Playwright",
+    "Zod",
+    "AWS",
+    "Vercel",
+    "Analytics",
+    "Git"
   ],
   "projects": [],
   "links": [
-    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/brenomarcomini" },
-    { "label": "GitHub", "icon": "github", "url": "https://github.com/Srbentu" },
-    { "label": "srbentu.com.br", "icon": "site", "url": "https://srbentu.com.br" }
-  ]
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/brenomarcomini"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/Srbentu"
+    },
+    {
+      "label": "srbentu.com.br",
+      "icon": "site",
+      "url": "https://srbentu.com.br"
+    }
+  ],
+  "status": {
+    "open": true,
+    "text": "open to work",
+    "detail": "Senior front-end  /  remote or hybrid  /  Brazil or worldwide"
+  },
+  "highlights": [
+    {
+      "value": "99%",
+      "label": "URLs rated Good in Core Web Vitals"
+    },
+    {
+      "value": "+25%",
+      "label": "indexed pages through technical SEO"
+    },
+    {
+      "value": "40K+",
+      "label": "pages migrated to Next.js, zero downtime"
+    },
+    {
+      "value": "60K+",
+      "label": "pages on the Next.js platform I worked on"
+    }
+  ],
+  "character": {
+    "classes": "Bard / Rogue",
+    "subclasses": "College of Whispers / Phantom",
+    "level": 36,
+    "alignment": "Chaotic good",
+    "abilities": [
+      {
+        "name": "INT",
+        "score": 18,
+        "note": "TypeScript"
+      },
+      {
+        "name": "WIS",
+        "score": 17,
+        "note": "SEO and analytics"
+      },
+      {
+        "name": "CHA",
+        "score": 16,
+        "note": "Social insight"
+      },
+      {
+        "name": "DEX",
+        "score": 15,
+        "note": "UI motion"
+      },
+      {
+        "name": "CON",
+        "score": 13,
+        "note": "Debug stamina"
+      },
+      {
+        "name": "STR",
+        "score": 10,
+        "note": "Infra and builds"
+      }
+    ]
+  }
 }

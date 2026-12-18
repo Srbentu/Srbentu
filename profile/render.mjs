@@ -571,6 +571,104 @@ function footer(t) {
   return card;
 }
 
+// ---------- status, resultados e ficha ----------
+
+function status(t) {
+  const { status: info } = config;
+  const card = new Card(1280, 110, t, `Status: ${info.text}. ${info.detail}.`);
+  const dot = info.open ? t.squares[3] : t.muted;
+  card.frames.set(
+    'pulse',
+    '@keyframes pulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:0;transform:scale(2.4)}}.pulse{animation:pulse 2s infinite}' +
+      '@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.blink{animation:blink 1.1s steps(1) infinite}',
+  );
+  card.add(card.text(36, 62, '$', { weight: 700, fill: t.accent }), card.text(62, 62, 'status', { fill: t.muted }));
+  card.add(`<rect class="pulse" x="174" y="44" width="22" height="22" rx="5" fill="${dot}"/>`, card.square(174, 44, 22, dot));
+  card.add(card.text(212, 63, info.text, { size: 26, weight: 700 }));
+  const after = 212 + info.text.length * 15.6 + 26;
+  card.add(card.text(after, 62, info.detail, { size: 20, fill: t.muted, cls: card.show('f', 0.6) }));
+  card.add(`<rect class="blink" x="${n(after + info.detail.length * 12 + 14)}" y="44" width="12" height="22" fill="${t.accent}"/>`);
+  return card;
+}
+
+const GLYPHS = {
+  ...LETTERS,
+  0: '01110 10001 10011 10101 11001 10001 01110', 1: '00100 01100 00100 00100 00100 00100 01110',
+  2: '01110 10001 00001 00010 00100 01000 11111', 3: '11110 00001 00001 01110 00001 00001 11110',
+  4: '00010 00110 01010 10010 11111 00010 00010', 5: '11111 10000 11110 00001 00001 10001 01110',
+  6: '00110 01000 10000 11110 10001 10001 01110', 7: '11111 00001 00010 00100 01000 01000 01000',
+  8: '01110 10001 10001 01110 10001 10001 01110', 9: '01110 10001 10001 01111 00001 00010 01100',
+  '%': '11001 11010 00010 00100 01000 01011 10011', '+': '00000 00100 00100 11111 00100 00100 00000',
+};
+
+function highlights(t) {
+  const items = config.highlights;
+  const card = new Card(1280, 300, t, `Highlights: ${items.map((h) => `${h.value} ${h.label}`).join('; ')}`);
+  card.title('highlights', 'git log --stat');
+  const width = 1208 / items.length;
+  const cell = 11.5;
+  items.forEach((item, k) => {
+    const chars = [...item.value.toUpperCase()];
+    for (const c of chars) if (!GLYPHS[c]) throw new Error(`No pixel glyph for "${c}" in highlights.`);
+    const cols = chars.length * 6 - 1;
+    const left = 36 + k * width + (width - 16 - cols * cell) / 2;
+    const start = 0.4 + k * 0.7;
+    chars.forEach((c, i) =>
+      GLYPHS[c].split(' ').forEach((line, row) =>
+        [...line].forEach((bit, col) => {
+          const x = left + (i * 6 + col) * cell;
+          const y = 92 + row * cell;
+          if (bit === '1') card.add(card.square(x, y, cell * 0.86, t.squares[3], card.show('p', start + (i * 6 + col) * 0.03 + row * 0.01), 1.6));
+        }),
+      ),
+    );
+    const center = 36 + k * width + (width - 16) / 2;
+    wrap(item.label, 24).forEach((line, i) =>
+      card.add(card.text(center, 214 + i * 26, line, { size: 18, fill: i ? t.muted : t.text, anchor: 'middle', cls: card.show('f', start + 1.1) })),
+    );
+  });
+  return card;
+}
+
+function character(t, data) {
+  const info = config.character;
+  const goal = Math.max(1000, Math.ceil((data.total + 1) / 1000) * 1000);
+  const card = new Card(1280, 330, t, `${info.classes} (${info.subclasses}), level ${info.level}, ${info.alignment}. XP ${data.total} of ${goal}.`);
+  card.title('character', 'cat sheet.md', data.sample);
+
+  const facts = [
+    ['class', info.classes],
+    ['subclass', info.subclasses],
+    ['level', String(info.level)],
+    ['alignment', info.alignment],
+  ];
+  facts.forEach(([key, value], i) =>
+    card.add(`<g class="${card.show('f', 0.4 + i * 0.3)}">${card.text(36, 104 + i * 35, key, { size: 18, fill: t.muted })}${card.text(170, 104 + i * 35, value, { size: 20, weight: 700 })}</g>`),
+  );
+
+  // Barra de XP: contribuições do último ano até o próximo milhar.
+  card.add(card.text(36, 248, 'XP', { size: 18, fill: t.muted }), card.text(560, 248, `${data.total} / ${goal}`, { size: 18, anchor: 'end' }));
+  const filled = Math.round((data.total / goal) * 26);
+  for (let i = 0; i < 26; i++) {
+    card.add(card.square(36 + i * 20.5, 264, 17, t.squares[0], '', 3.5));
+    if (i < filled) card.add(card.square(36 + i * 20.5, 264, 17, t.squares[Math.min(4, 2 + Math.floor((i / 26) * 3))], card.show('p', 1.4 + i * 0.09), 3.5));
+  }
+
+  // Atributos: cada ponto de 0 a 20 vira um quadrado.
+  info.abilities.forEach((a, i) => {
+    const y = 94 + i * 37;
+    const at = 0.8 + i * 0.35;
+    card.add(`<g class="${card.show('f', at)}">${card.text(640, y + 15, a.name, { size: 18, weight: 700 })}${card.text(690, y + 15, String(a.score), { size: 18, fill: t.accent })}</g>`);
+    for (let p = 0; p < 20; p++) {
+      const x = 728 + p * 13.6;
+      card.add(card.square(x, y, 11, t.squares[0], '', 2.4));
+      if (p < a.score) card.add(card.square(x, y, 11, t.squares[p < 10 ? 2 : p < 16 ? 3 : 4], card.show('p', at + p * 0.04), 2.4));
+    }
+    card.add(card.text(1004, y + 15, a.note, { size: 17, fill: t.muted, cls: card.show('f', at + 0.6) }));
+  });
+  return card;
+}
+
 // ---------- saída ----------
 
 const data = await loadData();
@@ -581,13 +679,16 @@ await mkdir(cards, { recursive: true });
 // Cada linha é um grupo de cards lado a lado.
 const rows = [
   [{ file: 'header', draw: header, width: '100%' }],
+  ...(config.status ? [[{ file: 'status', draw: status, width: '100%' }]] : []),
   [{ file: 'about', draw: about, width: '100%' }],
+  ...(config.highlights?.length ? [[{ file: 'highlights', draw: highlights, width: '100%' }]] : []),
   [{ file: 'stack', draw: stack, width: '100%' }],
   [
     { file: 'stats', draw: (t) => stats(t, data), width: '49%' },
     { file: 'languages', draw: (t) => languages(t, data), width: '49%' },
   ],
   [{ file: 'streak', draw: (t) => streak(t, data), width: '100%' }],
+  ...(config.character ? [[{ file: 'character', draw: (t) => character(t, data), width: '100%' }]] : []),
 ];
 if (config.projects.length) {
   rows.push([{ file: 'projects', draw: projectsTitle, width: '100%' }]);
