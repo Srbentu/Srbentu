@@ -22,15 +22,15 @@
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 208 commits, 21 PRs, 23 issues, 0 stars, 7 repos"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 38%, TypeScript 30%, C# 21%, HTML 5%, Other 6%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 39%, TypeScript 30%, C# 20%, HTML 5%, Other 6%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="716 contributions in the last year. Current streak: 58 days. Longest streak: 58 days."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="733 contributions in the last year. Current streak: 59 days. Longest streak: 59 days."></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/character-dark.svg"><img src="profile/cards/character-light.svg" width="100%" alt="Bard / Rogue (College of Whispers / Phantom), level 36, Chaotic good. XP 716 of 1000."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/character-dark.svg"><img src="profile/cards/character-light.svg" width="100%" alt="Bard / Rogue (College of Whispers / Phantom), level 36, Chaotic good. XP 733 of 1000."></picture>
 </p>
 
 <p align="center">
