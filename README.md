@@ -26,11 +26,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="740 contributions in the last year. Current streak: 62 days. Longest streak: 62 days."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="746 contributions in the last year. Current streak: 64 days. Longest streak: 64 days."></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/character-dark.svg"><img src="profile/cards/character-light.svg" width="100%" alt="Bard / Rogue (College of Whispers / Phantom), level 36, Chaotic good. XP 740 of 1000."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/character-dark.svg"><img src="profile/cards/character-light.svg" width="100%" alt="Bard / Rogue (College of Whispers / Phantom), level 36, Chaotic good. XP 746 of 1000."></picture>
 </p>
 
 <p align="center">
